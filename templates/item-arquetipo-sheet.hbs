@@ -1,0 +1,49 @@
+<form class="{{cssClass}} sheet-item-arquetipo" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+    <div class="header-details">
+      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Nombre del Arquetipo"/></h1>
+      <div class="header-fields">
+  <div class="estres-inicial-group">
+    <label>Estrés Inicial</label>
+    <input type="number" name="system.estresInicial" value="{{system.estresInicial}}" data-dtype="Number"/>
+</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="description">Descripción</a>
+    <a class="item" data-tab="rasgos">Rasgos Iniciales</a>
+  </nav>
+
+  <section class="sheet-body">
+    {{!-- Pestaña Descripción --}}
+    <div class="tab" data-group="primary" data-tab="description">
+      <div class="editor-wrapper">
+        {{editor system.description target="system.description" button=true owner=owner editable=editable engine="prosemirror"}}
+      </div>
+    </div>
+
+    {{!-- Pestaña Rasgos --}}
+    <div class="tab" data-group="primary" data-tab="rasgos">
+      <p class="hint">Escribe los nombres de los rasgos que se crearán al asignar este arquetipo:</p>
+      <div class="form-group">
+        <label>Rasgo 1:</label>
+        <input type="text" name="system.rasgo1" value="{{system.rasgo1}}"/>
+      </div>
+      <div class="form-group">
+        <label>Rasgo 2:</label>
+        <input type="text" name="system.rasgo2" value="{{system.rasgo2}}"/>
+      </div>
+      <div class="form-group">
+        <label>Rasgo 3:</label>
+        <input type="text" name="system.rasgo3" value="{{system.rasgo3}}"/>
+      </div>
+      <div class="form-group">
+        <label>Rasgo 4:</label>
+        <input type="text" name="system.rasgo4" value="{{system.rasgo4}}"/>
+      </div>
+    </div>
+  </section>
+</form>

@@ -1,0 +1,290 @@
+<form class="{{cssClass}}" autocomplete="off">
+    {{!-- 1. NOMBRE / ALIAS --}}
+    <div class="char-header-name">
+        <input class="charname-main" name="name" type="text" value="{{actor.name}}" placeholder="ALIAS"/>
+    </div>
+
+    {{!-- 2. CABECERA PRINCIPAL --}}
+    <header class="sheet-header-main">
+        {{!-- Foto del Personaje --}}
+        <div class="header-column photo-col">
+            <img class="profile-img" src="{{actor.img}}" data-edit="img"/>
+        </div>
+
+        {{!-- Datos de Identidad --}}
+        <div class="header-column data-col">
+            <div class="arquetipo-badge-v2">
+                {{#if arquetipo}}
+                <div class="arquetipo-card" data-item-id="{{arquetipo._id}}">
+                    <span>{{arquetipo.name}}</span>
+                    <a class="item-control item-delete" title="Borrar Arquetipo"><i class="fas fa-trash"></i></a>
+                </div>
+                {{else}}
+                <span>SIN ARQUETIPO</span>
+                {{/if}}
+            </div>
+
+            <div class="field-group">
+                <div class="field"><label>Nombre Real</label><input type="text" name="system.realName" value="{{system.realName}}"></div>
+                <div class="field"><label>Apariencia</label><input type="text" name="system.apariencia" value="{{system.apariencia}}"></div>
+                <div class="field"><label>Negocio</label><input type="text" name="system.negocioFamiliar" value="{{system.negocioFamiliar}}"></div>
+                <div class="field"><label>Creencia</label><input type="text" name="system.creencia" value="{{system.creencia}}"></div>
+            </div>
+        </div>
+
+        {{!-- Estadísticas y Recursos (Lanzar, Estrés, XP) --}}
+        <div class="header-column stats-col">
+            <button type="button" class="roll-action main-roll-v2">
+                <i class="fas fa-dice"></i> LANZAR ACCIÓN
+            </button>
+
+            <div class="stress-block">
+                <div class="stress-header">
+                    <label class="stress-label">ESTRÉS</label>
+                    <input type="number" name="system.estres.max" value="{{system.estres.max}}" class="stress-max-input">
+                </div>
+                <div class="stress-pips">
+                    {{#each estresPips as |pip|}}
+                    <div class="stress-pip {{#if pip.filled}}filled{{/if}}" data-index="{{pip.value}}"></div>
+                    {{/each}}
+                </div>
+            </div>
+
+            {{!-- BLOQUE DE EXPERIENCIA (ESTILO ORIGINAL DE CAJAS) --}}
+            <div class="xp-block">
+                <label class="xp-title">EXPERIENCIA</label>
+                <div class="xp-grid">
+                    <div class="xp-cell">
+                        <label>Total</label>
+                        <input type="number" name="system.experiencia.total" value="{{system.experiencia.total}}">
+                    </div>
+                    <div class="xp-cell">
+                        <label>Gastada</label>
+                        <input type="number" name="system.experiencia.gastada" value="{{system.experiencia.gastada}}">
+                    </div>
+                    <div class="xp-cell">
+                        <label>Resto</label>
+                        <span class="xp-val">{{expRestante}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {{!-- 3. NAVEGACIÓN --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="rasgos">RASGOS</a>
+        <a class="item" data-tab="equipo">CINTURÓN / VEHÍCULO</a>
+    </nav>
+
+    {{!-- 4. CUERPO DE LA FICHA --}}
+    <section class="sheet-body">
+        
+        {{!-- PESTAÑA: RASGOS --}}
+        <div class="tab rasgos" data-group="primary" data-tab="rasgos">
+            <div class="rasgos-grid">
+                
+                {{!-- Columna Izquierda: Rasgos --}}
+                <div class="rasgos-col">
+                    <div class="item-header"><span>RASGOS DE ARQUETIPO</span></div>
+                    <ol class="items-list mini-list">
+                        {{#each rasgosArquetipo as |item|}}
+                        <li class="item-entry" data-item-id="{{item._id}}">
+                            <h4 class="item-title">{{item.name}}</h4>
+                            <div class="item-controls">
+                                <a class="item-control item-edit"><i class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </li>
+                        {{else}}
+                        <li class="item-entry empty">No hay rasgos de arquetipo.</li>
+                        {{/each}}
+                    </ol>
+
+                    <div class="item-header">
+                        <span>RASGOS ADQUIRIDOS</span>
+                        <a class="item-control item-create" data-type="rasgo"><i class="fas fa-plus"></i></a>
+                    </div>
+                    <ol class="items-list">
+                        {{#each rasgos as |item|}}
+                        <li class="item-entry" data-item-id="{{item._id}}">
+                            <h4 class="item-title">{{item.name}}</h4>
+                            <div class="item-controls">
+                                <a class="item-control item-edit"><i class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </li>
+                        {{/each}}
+                    </ol>
+                </div>
+
+                {{!-- Columna Central: Competencias y Armas --}}
+                <div class="rasgos-col">
+                    <div class="item-header"><span>COMPETENCIA</span></div>
+                    <div class="competencias-grid">
+                        <label><input type="checkbox" name="system.competencia.sinArmas" {{checked system.competencia.sinArmas}}> Sin Armas</label>
+                        <label><input type="checkbox" name="system.competencia.ligeras" {{checked system.competencia.ligeras}}> Ligeras</label>
+                        <label><input type="checkbox" name="system.competencia.pesadas" {{checked system.competencia.pesadas}}> Pesadas</label>
+                        <label><input type="checkbox" name="system.competencia.proyectil" {{checked system.competencia.proyectil}}> Proyectil</label>
+                    </div>
+                    <div class="arma-dominada-row">
+                      <label>ARMA DOMINADA</label>
+                      <input type="text" name="system.competencia.armaDominada" value="{{system.competencia.armaDominada}}" placeholder="Nombre del arma..."/>
+                    </div>
+                    <div class="item-header">
+                        <span>ARMAS</span>
+                        <a class="item-control item-create" data-type="arma"><i class="fas fa-plus"></i></a>
+                    </div>
+                    <ol class="items-list">
+                        {{#each armas as |item|}}
+                        <li class="item-entry flexrow" data-item-id="{{item._id}}">
+                            <h4 class="item-title">{{item.name}}</h4>
+        <div class="item-damage-val">
+            <span class="damage-number">{{item.system.daño}}</span>
+        </div>
+        <div class="item-damage-val">
+            <span class="categoria-number">{{item.system.categoria}}</span>
+        </div>
+                            <div class="item-controls">
+                                <a class="item-control item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete" title="Borrar"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </li>
+                        {{/each}}
+                    </ol>
+                </div>
+
+                {{!-- Columna Derecha: Notas --}}
+                <div class="rasgos-col">
+                    <div class="item-header"><span>EQUIPO Y NOTAS</span></div>
+                    <div class="equipo-textarea-container">
+                        {{editor system.notasEquipo target="system.notasEquipo" button=true owner=owner editable=editable engine="prosemirror"}}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{!-- PESTAÑA: EQUIPO / CINTURÓN --}}
+        <div class="tab equipo" data-group="primary" data-tab="equipo">
+            <div class="equipo-grid">
+                
+                {{!-- Bloque Cinturón --}}
+                <div class="equipo-col">
+                    <div class="item-header"><span>CINTURÓN DE UTILIDAD</span></div>
+                    
+                    <div class="cinturon-config-noir">
+                        <div class="check-row-centered">
+                            <label class="noir-check"><input type="checkbox" name="system.cinturon.cintura" {{checked system.cinturon.cintura}}> CINTURA</label>
+                            <label class="noir-check"><input type="checkbox" name="system.cinturon.muslo" {{checked system.cinturon.muslo}}> MUSLO</label>
+                            <label class="noir-check"><input type="checkbox" name="system.cinturon.biceps" {{checked system.cinturon.biceps}}> BÍCEPS</label>
+                            <label class="noir-check"><input type="checkbox" name="system.cinturon.torso" {{checked system.cinturon.torso}}> TORSO</label>
+                        </div>
+
+                        {{!-- CONTADOR DE RANURAS (ESTILO ORIGINAL XP) --}}
+                        <div class="xp-block" style="border: none; background: none; padding: 0; margin-top: 10px;">
+                            <div class="xp-grid">
+                                <div class="xp-cell">
+                                    <label>TOTALES</label>
+                                    <span class="xp-val">{{ranurasTotales}}</span>
+                                </div>
+                                <div class="xp-cell">
+                                    <label>GASTADAS</label>
+                                    <span class="xp-val">{{ranurasGastadas}}</span>
+                                </div>
+                                <div class="xp-cell">
+                                    <label>RESTO</label>
+                                    <span class="xp-val {{#if (lt ranurasRestantes 0)}}danger-text{{/if}}">{{ranurasRestantes}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item-header">
+                        <span>ARTÍCULOS DEL CINTURÓN</span>
+                        <a class="item-control item-create" data-type="articuloCinturon" title="Añadir Artículo"><i class="fas fa-plus"></i></a>
+                    </div>
+                    
+                    <div class="item-list">
+                        {{#each articulosCinturon as |item id|}}
+                        <div class="item-entry" data-item-id="{{item._id}}">
+                            <div class="item-name-group">
+                                <img src="{{item.img}}" width="24" height="24"/>
+                                <h4 class="item-title">{{item.name}}</h4>
+                            </div>
+                            <div class="item-slots-badge">{{item.system.ranuras}} RAN.</div>
+                            <div class="item-controls">
+                                <a class="item-control item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete" title="Borrar"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+
+                {{!-- Bloque Vehículo --}}
+               <div class="equipo-col">
+  <div class="item-header"><span>VEHÍCULO</span></div>
+
+  <div class="vehiculo-config-noir">
+    {{!-- FILA 1: CHASIS --}}
+    <div class="field-group">
+      <div class="field">
+        <label>CHASIS</label>
+        <select name="system.vehiculo.chasis">
+          {{selectOptions config.tiposChasis selected=system.vehiculo.chasis}}
+        </select>
+      </div>
+    </div>
+
+    {{!-- FILA 2: MEJORAS Y CAPACIDAD --}}
+    <div class="xp-grid" style="margin-bottom: 10px;">
+      <div class="xp-cell">
+        <label>MEJORAS</label>
+        <input type="number" name="system.vehiculo.mejoras" value="{{system.vehiculo.mejoras}}">
+      </div>
+      <div class="xp-cell" style="flex: 2;">
+        <label>CAPACIDAD</label>
+        <input type="text" name="system.vehiculo.capacidad" value="{{system.vehiculo.capacidad}}" placeholder="Ej: 2 plazas, carga pesada...">
+      </div>
+    </div>
+
+    {{!-- ESTRÉS DEL VEHÍCULO --}}
+    <div class="stress-block" style="background: rgba(0,0,0,0.05); padding: 10px; border-radius: 4px;">
+      <div class="stress-header">
+        <label class="stress-label">INTEGRIDAD (ESTRÉS)</label>
+        <input type="number" name="system.vehiculo.estres.max" value="{{system.vehiculo.estres.max}}" class="stress-max-input">
+      </div>
+      <div class="stress-pips">
+        {{#each vehiculoEstresPips as |pip|}}
+          <div class="stress-pip vehiculo-stress {{#if pip.filled}}filled{{/if}}" data-index="{{pip.value}}"></div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  {{!-- LISTA DE MEJORAS --}}
+  <div class="item-header" style="margin-top: 15px;">
+    <span>MEJORAS INSTALADAS</span>
+    <a class="item-control item-create" data-type="mejoraVehiculo" title="Añadir Mejora"><i class="fas fa-plus"></i></a>
+  </div>
+
+  <div class="item-list">
+    {{#each mejorasVehiculo as |item id|}}
+      <div class="item-entry" data-item-id="{{item._id}}">
+        <div class="item-name-group">
+          <img src="{{item.img}}" width="24" height="24"/>
+          <h4 class="item-title">{{item.name}}</h4>
+        </div>
+        <div class="item-controls">
+          <a class="item-control item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+          <a class="item-control item-delete" title="Borrar"><i class="fas fa-trash"></i></a>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+</form>

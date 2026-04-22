@@ -1,0 +1,45 @@
+{
+  "Actor": {
+    "types": ["character", "npc"],
+    "character": {
+      "realName": "",
+      "apariencia": "",
+      "creencia": "",
+      "negocioFamiliar": "",
+      "notasEquipo": "",
+      "estres": { "value": 0, "min": 0, "max": 6 },
+      "experiencia": { "total": 0, "gastada": 0 },
+      "competencia": { 
+        "sinArmas": false, 
+        "ligeras": false, 
+        "pesadas": false, 
+        "proyectil": false,
+        "armaDominada": "" 
+      },
+      "cinturon": { "cintura": false, "muslo": false, "biceps": false, "torso": false },
+      "vehiculo": {
+        "chasis": "motocicleta",
+        "mejoras": 0,
+        "capacidad": "",
+        "estres": { "value": 0, "min": 0, "max": 6 }
+      }
+    },
+    "npc": { "estres": { "value": 3, "min": 0, "max": 3 }, "notas": "" }
+  },
+  "Item": {
+    "types": ["arquetipo", "rasgo", "rasgoArquetipo", "arma", "equipo", "articuloCinturon", "mejoraVehiculo"],
+    "arquetipo": { 
+        "description": "", 
+        "estresInicial": 6, 
+        "rasgo1": "", 
+        "rasgo2": "", 
+        "rasgo3": "", 
+        "rasgo4": "" 
+    },
+    "rasgo": { "description": "" },
+    "rasgoArquetipo": { "description": "" },
+    "articuloCinturon": { "description": "", "ranuras": 1, "cantidad": 1 },
+    "mejoraVehiculo": { "description": "" },
+    "arma": { "description": "", "categoria": "", "daño": "" }
+  }
+}

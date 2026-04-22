@@ -1,0 +1,18 @@
+<form class="{{cssClass}} sheet-item-rasgo" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+    <div class="header-details">
+      <h1 class="charname">
+        <input name="name" type="text" value="{{item.name}}" placeholder="Nombre del Rasgo"/>
+      </h1>
+      <div class="item-badge">Rasgo</div>
+    </div>
+  </header>
+
+  {{!-- El secreto está en este contenedor --}}
+  <section class="sheet-body">
+    <div class="editor-wrapper">
+       {{editor system.description target="system.description" button=true owner=owner editable=editable engine="prosemirror"}}
+    </div>
+  </section>
+</form>

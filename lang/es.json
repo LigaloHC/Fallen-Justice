@@ -1,0 +1,11 @@
+{
+  "FALLEN.Health": "Puntos de Vida",
+  "FALLEN.Stress": "Estrés",
+  "FALLEN.Heritage": "Herencia",
+  "FALLEN.Traits": "Rasgos",
+  "TYPES.Actor.character": "Vigilante",
+  "TYPES.Actor.npc": "Amenaza",
+  "TYPES.Item.trait": "Rasgo",
+  "TYPES.Item.weapon": "Arma",
+  "TYPES.Item.gear": "Equipo"
+}

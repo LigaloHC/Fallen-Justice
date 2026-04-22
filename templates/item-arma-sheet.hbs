@@ -1,0 +1,38 @@
+<form class="{{cssClass}} sheet-item-arma" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+    <div class="header-details">
+      <h1 class="charname">
+        <input name="name" type="text" value="{{item.name}}" placeholder="Nombre del Arma"/>
+      </h1>
+      <div class="item-badge">Armamento</div>
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    <div class="item-stats-grid">
+      <div class="field-group">
+        <label class="section-title">Categoría</label>
+        <select name="system.categoria">
+          {{selectOptions config.categoriasArma selected=system.categoria}}
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="section-title">Daño</label>
+        <input type="text" name="system.daño" value="{{system.daño}}" placeholder="0"/>
+      </div>
+    </div>
+
+    <span class="section-title">Propiedades y Notas</span>
+    <div class="editor-wrapper">
+       {{editor system.description target="system.description" button=true owner=owner editable=editable engine="prosemirror"}}
+    </div>
+</section>
+
+    <span class="section-title">Propiedades y Notas</span>
+    <div class="editor-wrapper">
+       {{editor system.description target="system.description" button=true owner=owner editable=editable engine="prosemirror"}}
+    </div>
+  </section>
+</form>

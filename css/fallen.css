@@ -1,0 +1,852 @@
+/* ========================================= */
+/* FALLEN JUSTICE - ESTILO NOIR              */
+/* ========================================= */
+
+.fallen-justice.sheet.actor {
+    min-width: 600px;
+}
+
+.fallen-justice.sheet.actor form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: url(muro.jpg);
+    background-size: cover;
+    font-family: 'maquina';
+    font-size: 16px;
+}
+
+
+/*****  _Declarando las Fuentes para el CSS ******/
+@font-face {
+    font-family: nombreitem;
+    src:url(item.otf);
+}
+@font-face {
+    font-family: comic;
+    src:url(comic.ttf);
+}
+@font-face {
+    font-family: NomPj;
+    src:url(nompj.ttf);
+}
+@font-face {
+    font-family: Maquina;
+    src:url(maquina.ttf);
+}
+/* --- CABECERA: NOMBRE --- */
+.fallen-justice .char-header-name {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fallen-justice .charname-main {
+    font-size: 42px !important;
+    height: 55px;
+    text-align: center;
+    width: 100%;
+    border: none !important;
+    font-family: "NomPj";
+    text-transform: uppercase;
+    background: transparent;
+}
+
+
+
+/* --- CABECERA: DATOS (GRID) --- */
+.fallen-justice .sheet-header-main {
+    display: grid;
+    grid-template-columns: 150px 1fr 220px;
+    gap: 15px;
+    align-items: start;
+    background: url(notepad.jpg);
+    background-size: cover;
+    padding: 15px;
+    border: 2px solid #222;
+    box-shadow: 4px 4px 0px #000;
+    font-family: 'maquina';
+    font-size: 16px;
+}
+
+.fallen-justice .profile-img {
+    border: 1px solid #222;
+    background: #eee;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.fallen-justice .data-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fallen-justice .arquetipo-badge-v2 {
+    background: #222;
+    color: white;
+    padding: 5px 10px;
+    font-family: "Impact", sans-serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+    border-radius: 2px;
+}
+
+.fallen-justice .arquetipo-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fallen-justice .field-group .field {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 2px;
+}
+
+.fallen-justice .field-group label {
+    flex: 0 0 100px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #444;
+    padding-top: 6px;
+}
+
+.fallen-justice .field-group input {
+    border: none !important;
+    background: transparent;
+    font-size: 13px;
+}
+
+/* --- COLUMNA RECURSOS (ESTRÉS Y EXP) --- */
+.fallen-justice .stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fallen-justice .stress-block {
+    background: rgba(0,0,0,0.05);
+    padding: 10px;
+    border: 1px solid #222;
+}
+
+.fallen-justice .stress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.fallen-justice .stress-label {
+    font-family: "Impact", sans-serif;
+    font-size: 14px;
+    text-align: center;
+}
+
+.fallen-justice .stress-max-input {
+    width: 30px !important;
+    height: 18px !important;
+    text-align: center;
+    border: 1px dashed #666 !important;
+    background: transparent !important;
+}
+
+.fallen-justice .stress-pips {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fallen-justice .stress-pip {
+    width: 18px !important;
+    height: 18px !important;
+    border: 2px solid #222 !important;
+    border-radius: 50% !important;
+    background-color: #fff;
+    cursor: pointer;
+    display: inline-block !important;
+}
+
+.fallen-justice .stress-pip.filled {
+    background-color: #222 !important;
+    box-shadow: inset 0 0 0 2px white;
+}
+
+/* --- COLUMNA DE RECURSOS (stats-col) --- */
+.fallen-justice .stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre el botón, estrés y XP */
+}
+
+/* --- NUEVO ESTILO DEL BOTÓN DE TIRADA --- */
+.fallen-justice .main-roll-v2 {
+    width: 100%;
+    height: 40px;
+    background: #8a1a1a;
+    color: white;
+    font-family: "nombreitem", sans-serif;
+    font-size: 16px;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #000;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+}
+
+.fallen-justice .main-roll-v2:hover {
+    background: #a31f1f;
+    box-shadow: 1px 1px 0px #000;
+    transform: translate(1px, 1px);
+}
+
+/* --- AJUSTES DE ESTRÉS Y XP --- */
+.fallen-justice .stress-block, 
+.fallen-justice .xp-block {
+    background: rgba(0,0,0,0.05);
+    padding: 8px;
+    border: 1px solid #222;
+}
+
+.fallen-justice .xp-title, 
+.fallen-justice .stress-label {
+    display: block;
+    font-family: "nombreitem", sans-serif;
+    font-size: 13px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 5px;
+}
+
+/* Asegurar que el grid de XP se vea bien en columna estrecha */
+.fallen-justice .xp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+}
+/* --- PESTAÑAS (TABS) --- */
+.fallen-justice .sheet-tabs {
+    flex: 0 0 40px;
+    display: flex !important;
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    background: #e0e0e0;
+    margin-bottom: 10px;
+}
+
+.fallen-justice .sheet-tabs .item {
+    flex: 1;
+    line-height: 40px;
+    font-family: 'nombreitem';
+    text-align: center;
+    color: #444 !important;
+    text-transform: uppercase;
+    border-right: 1px solid #222;
+    cursor: pointer;
+}
+
+.fallen-justice .sheet-tabs .item.active {
+    background: #222 !important;
+    color: white !important;
+    font-family: 'nombreitem';
+}
+
+/* --- CUERPO DE LA PESTAÑA RASGOS (3 COLUMNAS) --- */
+.fallen-justice .sheet-body { flex: 1; overflow-y: auto; }
+.fallen-justice .tab:not(.active) { display: none !important; }
+
+.fallen-justice .rasgos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    align-items: start;
+    padding: 10px;
+}
+
+.fallen-justice .rasgos-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(0,0,0,0.02);
+    padding: 8px;
+    border: 1px solid #ddd;
+    min-height: 450px;
+}
+
+.fallen-justice .item-header {
+    background: #222;
+    color: white;
+    padding: 4px 8px;
+    font-family: "nombreitem", sans-serif;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+/* Grid Competencias (2 y 2) */
+.fallen-justice .competencias-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ccc;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.fallen-justice .competencias-grid label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Listado de Items (Armas y Rasgos) */
+/* --- FONDO SÓLIDO PARA LISTAS DE ITEMS --- */
+
+/* Forzamos el fondo blanco sólido en cada entrada de la lista */
+.fallen-justice .item-entry {
+    background: #ffffff !important; /* Blanco puro */
+    opacity: 1 !important;          /* Cero transparencia */
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 2px;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Un pequeño relieve para que resalten sobre el fondo */
+}
+
+/* También aseguramos que las listas completas tengan una base sólida */
+.fallen-justice .items-list, 
+.fallen-justice .item-list,
+.fallen-justice .mini-list {
+    background: #ffffff !important;
+    border: 1px solid #222;
+    padding: 2px;
+    margin-bottom: 10px;
+}
+
+/* Estilo para las filas vacías (cuando no hay items) */
+.fallen-justice .item-entry.empty {
+    background: #fdfdfd !important;
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    padding: 8px;
+}
+
+/* Ajuste específico para la lista de armas para que se vea como una tabla limpia */
+.fallen-justice .rasgos-col .items-list {
+    border-radius: 0; /* Estilo Noir cuadrado */
+}
+
+/* Hover: Un gris muy ligero al pasar el ratón para saber qué estamos editando */
+.fallen-justice .item-entry:hover {
+    background: #f9f9f9 !important;
+}
+
+.fallen-justice .item-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Editor de Equipo */
+.fallen-justice .equipo-textarea-container {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ccc;
+    min-height: 350px;
+    font-family: 'maquina';
+    font-size: 16px;
+}
+
+.fallen-justice .mini-list {
+    background: #f9f9f9;
+    font-style: italic;
+    font-size: 11px;
+    padding: 5px;
+    color: #666;
+}
+
+/* --- HOJA DE ÍTEM: RASGO DE ARQUETIPO --- */
+.sheet-item-rasgo-arquetipo {
+    min-width: 400px;
+    min-height: 400px;
+    border: 3px solid #8a1a1a; /* Borde rojo para diferenciarlo */
+}
+
+.sheet-item-rasgo-arquetipo .sheet-header {
+    background: #111; /* Un poco más oscuro que el normal */
+    color: #fff;
+    padding: 10px;
+    display: flex;
+    gap: 15px;
+}
+
+.sheet-item-rasgo-arquetipo .item-badge {
+    display: inline-block;
+    background: #8a1a1a;
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 5px;
+    border-radius: 3px;
+}
+
+.sheet-item-rasgo-arquetipo .section-title {
+    color: #8a1a1a;
+    font-family: "Impact", sans-serif;
+    font-size: 1.1em;
+    border-bottom: 2px solid #8a1a1a;
+    margin-bottom: 10px;
+    display: block;
+}
+/* --- CORRECCIONES ESPECÍFICAS PARA LA HOJA DE ÍTEM --- */
+
+/* ========================================= */
+/* ESTILO UNIFICADO PARA HOJAS DE ÍTEM       */
+/* (Rasgo, Rasgo Arquetipo y Arquetipo)      */
+/* ========================================= */
+
+/* Contenedor principal de las hojas */
+.sheet-item-rasgo-arquetipo,
+.sheet-item-rasgo,
+.sheet-item-mejoraVehiculo,
+.sheet-item-arma,
+.sheet-item-arquetipo {
+    min-width: 450px;
+    min-height: 450px;
+    border: 3px solid #8a1a1a; /* Borde rojo distintivo */
+    font-family: 'maquina';
+    background: url(notepad.jpg);
+    background-size: cover;
+}
+
+/* Cabecera oscura común */
+.sheet-item-rasgo-arquetipo .sheet-header,
+.sheet-item-rasgo .sheet-header,
+.sheet-item-mejoraVehiculo .sheet-header,
+.sheet-item-arma .sheet-header,
+.sheet-item-arquetipo .sheet-header {
+    background: #111;
+    color: #fff;
+    padding: 10px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Estilo del input del nombre en la cabecera */
+.sheet-item-rasgo-arquetipo .charname input,
+.sheet-item-rasgo .charname input,
+.sheet-item-mejoraVehiculo .charname input,
+.sheet-item-arma .charname input,
+.sheet-item-arquetipo .charname input {
+    color: white !important;
+    background:transparent !important;
+    border: 1px solid #444 !important;
+    padding: 5px 10px;
+    font-family: 'nombreitem';
+   text-shadow: 0.2em 0.2em 0.3em red;
+    text-transform: uppercase;
+}
+
+/* Badge (Etiqueta) debajo del nombre */
+.sheet-item-rasgo-arquetipo .item-badge,
+.sheet-item-rasgo .item-badge,
+.sheet-item-mejoraVehiculo .item-badge,
+.sheet-item-arma .item-badge,
+.sheet-item-arquetipo .item-badge {
+    display: inline-block;
+    background: #8a1a1a;
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 5px;
+    border-radius: 3px;
+    font-family: 'comic';
+}
+
+/* Cuerpo de la ficha y Editor */
+.sheet-item-rasgo-arquetipo .sheet-body,
+.sheet-item-rasgo .sheet-body,
+.sheet-item-mejoraVehiculo .sheet-body,
+.sheet-item-arma .sheet-body,
+.sheet-item-arquetipo .sheet-body {
+    padding: 15px;
+    background: #fff; /* Fondo blanco para legibilidad */
+    color: #000;
+}
+
+/* Configuración del editor ProseMirror */
+.sheet-item-rasgo-arquetipo .editor-container,
+.sheet-item-rasgo .editor-container,
+.sheet-item-mejoraVehiculo .editor-container,
+.sheet-item-arma .editor-container,
+.sheet-item-arquetipo .editor-container,
+.sheet-item-rasgo-arquetipo .editor-wrapper,
+.sheet-item-rasgo .editor-wrapper,
+.sheet-item-mejoraVehiculo .editor-wrapper,
+.sheet-item-arma .editor-wrapper,
+.sheet-item-arquetipo .editor-wrapper {
+    min-height: 300px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+       background:transparent !important;
+}
+
+.sheet-item-rasgo-arquetipo .editor,
+.sheet-item-rasgo .editor,
+.sheet-item-mejoraVehiculo .editor,
+.sheet-item-arma .editor,
+.sheet-item-arquetipo .editor {
+    min-height: 280px;
+       background:transparent !important;
+}
+
+/* Títulos de sección internos */
+.sheet-item-rasgo-arquetipo .section-title,
+.sheet-item-rasgo .section-title,
+.sheet-item-mejoraVehiculo .section-title,
+.sheet-item-arma .section-title,
+.sheet-item-arquetipo .section-title {
+    color: #8a1a1a;
+    font-family: 'comic';
+    font-size: 1.1em;
+    border-bottom: 2px solid #8a1a1a;
+    margin-bottom: 10px;
+    display: block;
+    background: #f0f0f0;
+    padding: 5px;
+}
+
+/* Contenedor de la línea del arma */
+.fallen-justice .item-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    border-bottom: 1px solid #333;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.fallen-justice .item-name-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 2; /* Toma más espacio */
+    font-family: 'comic';
+}
+
+/* Estilo de la etiqueta de categoría en la ficha */
+.fallen-justice .item-category-badge {
+    flex: 1;
+    text-align: center;
+    font-family: 'comic';
+    font-size: 11px;
+    text-transform: uppercase;
+    background: #333;
+    color: #eee;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin: 0 10px;
+    border: 1px solid #8a1a1a; /* Toque rojo Noir */
+}
+
+.fallen-justice .item-controls {
+    flex: 0 0 50px;
+    text-align: right;
+}
+/* Contenedor del editor en la ficha de personaje */
+.fallen-justice .equipo-editor-container {
+    flex: 1;
+    min-height: 400px; /* Altura mínima obligatoria */
+    background: white;
+    border: 1px solid #222;
+    margin-top: 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Forzar al editor ProseMirror a ocupar todo el espacio y ser clicable */
+.fallen-justice .equipo-editor-container .editor,
+.fallen-justice .equipo-editor-container .prosemirror {
+    height: 100% !important;
+    min-height: 400px;
+    padding: 10px;
+    color: black !important;
+    background: white !important;
+    cursor: text;
+}
+
+/* Evitar que el editor se oculte tras otros elementos */
+.fallen-justice .editor-content {
+    min-height: 400px;
+}
+/* --- BLOQUE DE EXPERIENCIA (GRID) --- */
+.fallen-justice .xp-block {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    border: 1px solid #222;
+    margin-top: 5px;
+}
+
+.fallen-justice .xp-title {
+    display: block;
+    font-family: "Impact", sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #222;
+    margin-bottom: 8px;
+    padding-bottom: 2px;
+}
+
+.fallen-justice .xp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* Tres columnas iguales */
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+}
+
+.fallen-justice .xp-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fallen-justice .xp-cell label {
+    font-size: 9px;
+    font-weight: bold;
+    color: #444;
+    text-transform: uppercase;
+}
+
+.fallen-justice .xp-cell input {
+    width: 100% !important;
+    height: 24px !important;
+    text-align: center;
+    background: white !important;
+    border: 1px solid #222 !important;
+    font-family: "Impact", sans-serif;
+    font-size: 14px;
+}
+
+/* Estilo específico para el valor Restante (no es un input) */
+.fallen-justice .xp-val {
+    display: block;
+    height: 24px;
+    line-height: 24px;
+    background: #222;
+    color: white;
+    font-family: "Impact", sans-serif;
+    font-size: 14px;
+    border: 1px solid #000;
+}
+.fallen-justice .equipo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px;
+}
+
+.fallen-justice .cinturon-config {
+    background: #ffffff !important; /* Blanco sólido */
+    border: 2px solid #222;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.fallen-justice .check-group {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 8px;
+}
+
+.fallen-justice .check-group label {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.fallen-justice .ranuras-counter {
+    display: flex;
+    gap: 10px;
+    border-top: 2px solid #222;
+    padding-top: 10px;
+    margin-top: 5px;
+}
+
+.fallen-justice .counter-box {
+    flex: 1;
+    text-align: center;
+    background: #eee;
+    border: 1px solid #222;
+    padding: 5px;
+}
+
+.fallen-justice .counter-box label {
+    display: block;
+    font-family: "Impact", sans-serif;
+    font-size: 10px;
+}
+
+.fallen-justice .counter-box span {
+    font-family: "Impact", sans-serif;
+    font-size: 18px;
+}
+
+.fallen-justice .counter-box.overload {
+    background: #8a1a1a;
+    color: white;
+}
+
+/* Badges de ranuras en la lista */
+.fallen-justice .item-slots-badge {
+    background: #222;
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    font-family: "Impact", sans-serif;
+    margin-right: 10px;
+}
+
+/* Reutilizamos o reforzamos el estilo de los contenedores de 3 valores */
+.fallen-justice .exp-container-noir {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+    color: white;
+    padding: 10px;
+    border: 2px solid #000;
+    margin: 10px auto;
+    width: fit-content;
+    min-width: 250px;
+}
+
+.fallen-justice .exp-box {
+    text-align: center;
+    padding: 0 15px;
+}
+
+.fallen-justice .exp-box label {
+    display: block;
+    font-size: 9px;
+    font-family: "Impact", sans-serif;
+    color: #aaa;
+    margin-bottom: -2px;
+}
+
+.fallen-justice .exp-box .val {
+    font-family: "Impact", sans-serif;
+    font-size: 24px;
+}
+
+.fallen-justice .exp-separator {
+    font-family: "Impact", sans-serif;
+    font-size: 24px;
+    color: #444;
+}
+
+/* Alerta de sobrecarga */
+.fallen-justice .danger-text .val {
+    color: #ff3333;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+
+.fallen-justice .check-row-centered {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+/* --- CAMPO ESPECÍFICO: ESTRÉS INICIAL (ITEM ARQUETIPO) --- */
+
+/* Contenedor del campo */
+.sheet-item-arquetipo .estres-inicial-group {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border: 1px solid #222;
+    padding: 5px 10px;
+    margin: 10px 0;
+    width: fit-content;
+}
+
+/* Etiqueta del campo */
+.sheet-item-arquetipo .estres-inicial-group label {
+    font-family: 'comic';
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #8a1a1a; /* Rojo Noir */
+    margin-right: 10px;
+}
+
+/* El input numérico */
+.sheet-item-arquetipo .estres-inicial-group input {
+    width: 40px !important;
+    height: 30px !important;
+    background: #222 !important; /* Fondo negro */
+    color: red !important; /* Texto blanco */
+    border: 2px solid #8a1a1a !important; /* Borde rojo */
+    font-family: 'comic';
+    font-size: 18px;
+    text-align: center;
+    border-radius: 0px; /* Estilo cuadrado */
+}
+
+/* Efecto al pasar el ratón por encima */
+.sheet-item-arquetipo .estres-inicial-group input:hover,
+.sheet-item-arquetipo .estres-inicial-group input:focus {
+    box-shadow: 0 0 5px #8a1a1a;
+    outline: none;
+}
+
+/* Estilo para el campo Arma Dominada */
+.fallen-justice .arma-dominada-row {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none; /* Se une visualmente al grid de arriba */
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+
+.fallen-justice .arma-dominada-row label {
+    flex: 0 0 100px;
+    font-family: "Impact", sans-serif;
+    font-size: 11px;
+    color: #8a1a1a; /* Rojo Noir */
+    text-transform: uppercase;
+}
+
+.fallen-justice .arma-dominada-row input {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    font-family: "Courier New", Courier, monospace; /* Toque de máquina de escribir */
+    font-size: 13px;
+    font-weight: bold;
+    padding-left: 5px;
+    color: #222;
+}
+
+.fallen-justice .arma-dominada-row input::placeholder {
+    color: #bbb;
+    font-weight: normal;
+    font-style: italic;
+}
+
+

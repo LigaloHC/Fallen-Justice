@@ -1,0 +1,50 @@
+{
+  "id": "fallen-justice",
+  "title": "TinyD6 Fallen Justice",
+  "description": "Sistema minimalista estilo Noir basado en TinyD6.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Ligalo"
+    }
+  ],
+  "url": "https://github.com/LigaloHC/fallen-justice",
+  "manifest": "https://raw.githubusercontent.com/LigaloHC/fallen-justice/main/system.json",
+  "download": "https://github.com/LigaloHC/fallen-justice/releases/latest/download/system.zip",
+  "esmodules": ["module/fallen.mjs"],
+  "styles": ["css/fallen.css"],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "armas",
+      "label": "Armamento Noir",
+      "path": "packs/armas",
+      "type": "Item",
+      "system": "fallen-justice"
+    },
+    {
+      "name": "rasgos",
+      "label": "Rasgos y Habilidades",
+      "path": "packs/rasgos",
+      "type": "Item",
+      "system": "fallen-justice"
+    },
+    {
+      "name": "arquetipos",
+      "label": "Arquetipos de Personaje",
+      "path": "packs/arquetipos",
+      "type": "Item",
+      "system": "fallen-justice"
+    }
+  ]
+}
