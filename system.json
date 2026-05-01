@@ -14,7 +14,7 @@
   ],
   "url": "https://github.com/LigaloHC/fallen-justice",
   "manifest": "https://raw.githubusercontent.com/LigaloHC/fallen-justice/main/system.json",
-  "download": "https://github.com/LigaloHC/fallen-justice/releases/latest/download/system.zip",
+  "download": "https://github.com/LigaloHC/viejos-mitos/releases/latest/download/system.zip",
   "esmodules": ["module/fallen.mjs"],
   "styles": ["css/fallen.css"],
   "languages": [
